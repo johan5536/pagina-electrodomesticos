@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ELECTROHUB | Futuro en tu Hogar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#005bc1",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-primary-fixed": "#001a41",
+                    "surface-variant": "#353534",
+                    "tertiary": "#00dbe7",
+                    "primary-fixed-dim": "#adc6ff",
+                    "primary-container": "#4b8eff",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "surface-container": "#201f1f",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-highest": "#353534",
+                    "on-background": "#e5e2e1",
+                    "primary-fixed": "#d8e2ff",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "surface-container-low": "#1c1b1b",
+                    "on-surface-variant": "#c1c6d7",
+                    "on-tertiary-fixed": "#002022",
+                    "on-secondary-fixed-variant": "#454747",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-tertiary": "#00363a",
+                    "on-primary-fixed-variant": "#004493",
+                    "primary": "#adc6ff",
+                    "inverse-surface": "#e5e2e1",
+                    "on-secondary-container": "#b4b5b5",
+                    "secondary": "#c6c6c7",
+                    "tertiary-fixed-dim": "#00dbe7",
+                    "on-tertiary-fixed-variant": "#004f54",
+                    "tertiary-container": "#00a0a9",
+                    "on-error": "#690005",
+                    "outline-variant": "#414755",
+                    "surface-dim": "#131313",
+                    "surface-bright": "#3a3939",
+                    "secondary-container": "#454747",
+                    "on-tertiary-container": "#002f32",
+                    "on-secondary": "#2f3131",
+                    "background": "#131313",
+                    "surface": "#131313",
+                    "on-primary-container": "#00285c",
+                    "on-error-container": "#ffdad6",
+                    "inverse-on-surface": "#313030",
+                    "on-primary": "#002e69",
+                    "surface-tint": "#adc6ff",
+                    "secondary-fixed": "#e2e2e2",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed": "#74f5ff",
+                    "outline": "#8b90a0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "80px",
+                    "stack-md": "24px",
+                    "stack-xl": "80px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "unit": "8px",
+                    "stack-lg": "48px",
+                    "container-max": "1440px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "button": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "label-mono": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "display-lg": ["80px", {"lineHeight": "90px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "button": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #050505;
+            color: #e5e2e1;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        .glass-panel {
+            background: rgba(29, 29, 31, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .inner-glow {
+            box-shadow: inset 0.5px 0.5px 0px 0px rgba(255, 255, 255, 0.2);
+        }
+        .primary-glow {
+            box-shadow: 0 0 20px rgba(0, 219, 231, 0.4);
+        }
+        .primary-glow:hover {
+            box-shadow: 0 0 35px rgba(0, 219, 231, 0.7);
+        }
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00dbe7;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+        .custom-cursor-dot {
+            width: 4px;
+            height: 4px;
+            background: #00dbe7;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .tilt-card {
+            transition: transform 0.3s ease-out;
+            transform-style: preserve-3d;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md bg-background selection:bg-tertiary selection:text-on-tertiary-fixed">
+<div class="custom-cursor hidden md:block" id="cursor"></div>
+<div class="custom-cursor-dot hidden md:block" id="cursor-dot"></div>
+<!-- Navigation -->
+<header class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] rounded-full bg-surface-container/60 backdrop-blur-[20px] border border-white/10 shadow-[0_0_20px_rgba(173,198,255,0.2)] z-50 flex justify-between items-center px-8 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-headline-lg">bolt</span>
+<span class="font-display-lg text-display-lg-mobile tracking-tighter text-primary">ELECTROHUB</span>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-primary drop-shadow-[0_0_10px_rgba(0,219,231,0.8)] font-bold transition-all duration-300" href="#">Inicio</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-all duration-300" href="#catalog">Productos</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-all duration-300" href="#experience">Experiencia</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-all duration-300" href="#offers">Ofertas</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors" onclick="openSearch()">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-primary relative" onclick="openCart()">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="cart-badge" id="cart-badge" style="display:none">0</span>
+</button>
+<div class="user-area" id="user-area" style="display:none">
+<span class="material-symbols-outlined text-tertiary">account_circle</span>
+<span class="text-on-surface text-sm font-medium" id="user-name"></span>
+<button class="text-on-surface-variant hover:text-error transition-colors text-xs ml-1" onclick="logoutUser()" title="Cerrar sesión">
+<span class="material-symbols-outlined text-sm">logout</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<!-- STITCH_SHADER_START:ANIMATION_2 class="absolute inset-0 w-full h-full opacity-40" -->
+<div class="absolute inset-0 w-full h-full opacity-40" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_2" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_2');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 centered_uv = (v_texCoord - 0.5) * 2.0;
+    centered_uv.x *= u_resolution.x / u_resolution.y;
+
+    float speed = u_time * 0.2;
+    
+    // Create a flowing energy field effect
+    float noise = sin(centered_uv.x * 3.0 + speed) * cos(centered_uv.y * 2.0 - speed * 0.5);
+    noise += sin(centered_uv.y * 5.0 + speed * 1.2) * cos(centered_uv.x * 4.0 + speed * 0.8);
+    
+    vec3 color1 = vec3(0.0, 0.48, 1.0); // Electric Blue
+    vec3 color2 = vec3(0.44, 0.0, 1.0); // Futuristic Purple
+    vec3 color3 = vec3(0.0, 0.02, 0.05); // Deep Black
+    
+    vec3 finalColor = mix(color3, color1, noise * 0.5 + 0.5);
+    finalColor = mix(finalColor, color2, sin(u_time * 0.1) * 0.3 + 0.3);
+    
+    // Add some subtle scanning lines or glow
+    float scanline = sin(uv.y * 200.0 + u_time * 2.0) * 0.02;
+    finalColor += scanline;
+
+    gl_FragColor = vec4(finalColor * (1.0 - length(centered_uv) * 0.5), 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_2 -->
+<div class="absolute inset-0 z-10 pointer-events-none">
+<!-- STITCH_THREEJS_START:ANIMATION_1 class="w-full h-full" -->
+<div class="w-full h-full" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_1" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_1');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+renderer.setSize(width, height);
+renderer.setPixelRatio(window.devicePixelRatio);
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+scene.add(ambientLight);
+
+const pointLight = new THREE.PointLight(0x007AFF, 2);
+pointLight.position.set(5, 5, 5);
+scene.add(pointLight);
+
+// Group to hold our floating products
+const productGroup = new THREE.Group();
+scene.add(productGroup);
+
+// Create symbolic tech shapes to represent "floating appliances" 
+// (minimalist futuristic versions)
+const geometry1 = new THREE.BoxGeometry(1.5, 2.5, 1); // Fridge-like
+const material1 = new THREE.MeshPhongMaterial({ 
+    color: 0x1D1D1F, 
+    shininess: 100,
+    specular: 0x007AFF
+});
+const mesh1 = new THREE.Mesh(geometry1, material1);
+mesh1.position.x = -2;
+productGroup.add(mesh1);
+
+const geometry2 = new THREE.CylinderGeometry(0.8, 0.8, 2, 32); // Speaker/Air Purifier
+const material2 = new THREE.MeshPhongMaterial({ 
+    color: 0xffffff, 
+    shininess: 150,
+    specular: 0x00F2FF
+});
+const mesh2 = new THREE.Mesh(geometry2, material2);
+mesh2.position.x = 2;
+mesh2.position.y = 0.5;
+productGroup.add(mesh2);
+
+const geometry3 = new THREE.TorusGeometry(0.7, 0.2, 16, 100); // Smart Hub/Ring
+const material3 = new THREE.MeshPhongMaterial({ 
+    color: 0x007AFF, 
+    emissive: 0x007AFF,
+    emissiveIntensity: 0.5
+});
+const mesh3 = new THREE.Mesh(geometry3, material3);
+mesh3.position.z = 1;
+mesh3.position.y = -1;
+productGroup.add(mesh3);
+
+camera.position.z = 5;
+
+// Animation loop
+function animate() {
+    requestAnimationFrame(animate);
+    
+    productGroup.rotation.y += 0.005;
+    productGroup.children.forEach((child, i) => {
+        child.rotation.x += 0.01;
+        child.position.y += Math.sin(Date.now() * 0.001 + i) * 0.002;
+    });
+    
+    renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+    const newWidth = container.clientWidth || window.innerWidth;
+    const newHeight = container.clientHeight || window.innerHeight;
+    camera.aspect = newWidth / newHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(newWidth, newHeight);
+});
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_1 -->
+</div>
+<div class="relative z-20 text-center max-w-4xl px-margin-mobile">
+<span class="font-label-mono text-label-mono text-tertiary mb-stack-sm block uppercase tracking-widest">Tecnología de Vanguardia</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-stack-md leading-tight">
+                Transforma tu hogar con la <span class="text-primary italic">tecnología</span> del futuro.
+            </h1>
+<div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+<button class="bg-primary text-on-primary font-button px-8 py-4 rounded-full primary-glow transition-all active:scale-95 flex items-center gap-2" onclick="goToCatalog()">
+                    Ver Catálogo
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border border-white/20 text-on-surface font-button px-8 py-4 rounded-full hover:bg-white/5 transition-all active:scale-95 glass-panel" onclick="goToOffers()">
+                    Ofertas del Día
+                </button>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+<span class="font-label-mono text-label-mono uppercase">Desliza para explorar</span>
+<div class="w-px h-12 bg-gradient-to-b from-primary to-transparent"></div>
+</div>
+</section>
+<!-- Animated Stats -->
+<section class="py-stack-xl bg-surface-container-lowest relative z-10 border-y border-white/5">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-stack-lg">
+<div class="text-center reveal">
+<div class="font-display-lg-mobile text-primary mb-1">+50k</div>
+<div class="font-label-mono text-on-surface-variant uppercase">Clientes Satisfechos</div>
+</div>
+<div class="text-center reveal" style="transition-delay: 100ms;">
+<div class="font-display-lg-mobile text-primary mb-1">+15k</div>
+<div class="font-label-mono text-on-surface-variant uppercase">Productos Premium</div>
+</div>
+<div class="text-center reveal" style="transition-delay: 200ms;">
+<div class="font-display-lg-mobile text-primary mb-1">98%</div>
+<div class="font-label-mono text-on-surface-variant uppercase">Satisfacción Real</div>
+</div>
+<div class="text-center reveal" style="transition-delay: 300ms;">
+<div class="font-display-lg-mobile text-primary mb-1">+200</div>
+<div class="font-label-mono text-on-surface-variant uppercase">Marcas Globales</div>
+</div>
+</div>
+</section>
+<!-- Smart Catalog -->
+<section class="py-stack-xl bg-background px-margin-mobile md:px-margin-desktop" id="catalog">
+<div class="flex flex-col md:flex-row justify-between items-end mb-stack-lg gap-stack-md">
+<div class="reveal">
+<span class="font-label-mono text-tertiary uppercase tracking-tighter">Catálogo Inteligente</span>
+<h2 class="font-headline-xl text-on-surface mt-2">Curaduría de Excelencia</h2>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-4 no-scrollbar w-full md:w-auto reveal">
+<button class="px-6 py-2 rounded-full glass-panel text-tertiary border-tertiary/50 whitespace-nowrap">Todo</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-on-surface whitespace-nowrap">Hogar</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-on-surface whitespace-nowrap">Cocina</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-on-surface whitespace-nowrap">Entretenimiento</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-on-surface whitespace-nowrap">Domótica</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Product Card 1 -->
+<div class="tilt-card glass-panel rounded-xl overflow-hidden group reveal">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A hyper-realistic close-up studio shot of a futuristic sleek matte black smart coffee machine with glowing neon blue capacitive buttons. The lighting is dramatic and cinematic, highlighting the polished metallic edges and carbon fiber texture. Soft ambient blue glows reflect off the dark reflective surface it sits on, creating a high-tech luxury kitchen appliance aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb9uNzlDOUbTjawA1HRS_BoAwJkbFxzPSUkbsULFPuZyltyJgifSmA7AcbK1Qv3AR-5Jr3Koj-ULcLHMozp0WCfTe47USRvyNzf6-LiIq2b8_f-S_KVzvm90DETXwmkZXUZ-EaJzovi0oW2VKZwpuzkrjlKSTA_B9Hv7ZHTpEfx6pFdrednazvEI0MwaQzA1KVzwP8EZisR0l-nKhnOjT6ZoUWLjYD4_2VpWjgPx4i7a_tYTRiWjttAZe7LGqFZ6BJFxYM2KeSEFxY"/>
+<div class="absolute top-4 left-4 bg-primary/20 backdrop-blur-md text-primary font-label-mono px-3 py-1 rounded-full border border-primary/30">-15%</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Neo-Brew Pro 8</h3>
+<span class="font-label-mono text-tertiary">CAFÉ</span>
+</div>
+<p class="text-on-surface-variant mb-6 font-body-md line-clamp-2">Sinfonía de sabor controlada por IA. 15 perfiles de molienda personalizados.</p>
+<div class="flex items-center justify-between">
+<div>
+<span class="text-on-surface font-headline-lg">$899.00</span>
+<span class="text-on-surface-variant/50 line-through ml-2 font-label-mono">$1,050</span>
+</div>
+<button class="p-4 bg-tertiary rounded-full text-on-tertiary hover:scale-110 transition-transform active:scale-95 shadow-[0_0_15px_rgba(0,219,231,0.3)]" onclick="addToCart('Neo-Brew Pro 8', 899.00)">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="tilt-card glass-panel rounded-xl overflow-hidden group reveal" style="transition-delay: 150ms;">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional studio photo of a massive 85-inch ultra-thin minimalist OLED TV floating in a dark, infinite void. The screen displays vibrant, ethereal cosmic colors of deep violet and cyan. The frame is a single piece of brushed aluminum with an almost invisible bezel. A soft cyan halo glow emanates from the back, illuminating a subtle carbon fiber texture on the wall behind it." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd2n6e601oAEMLhSQ2ONA2_pKHstmLgKLzH7uVrUrqqDfmSVdvDcaMiRxekFLcJ1ACMWt7jA3FUUimSr7z7cK2yUjvsOtq3qLt8O-j0-OYHXLZ-0r0u5IBltbKJaQg2Hr79PiJa70tQJGfUlWh2C9p_-f-eemqmPAs7uGTekI42nWpLFxLLj-cgp84pDeWoBD9DUvWfoz91XnHc-F-NaViQwWQpyfsSThKXL2p86v1gsi8xe3joKYTH60Mil4McpNIA1tmvYyN2eQl"/>
+<div class="absolute top-4 left-4 bg-primary/20 backdrop-blur-md text-primary font-label-mono px-3 py-1 rounded-full border border-primary/30">NUEVO</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Quantum View Z1</h3>
+<span class="font-label-mono text-tertiary">TV</span>
+</div>
+<p class="text-on-surface-variant mb-6 font-body-md line-clamp-2">Inmersión absoluta 8K. Procesador neurálgico de imagen ultra-rápido.</p>
+<div class="flex items-center justify-between">
+<div>
+<span class="text-on-surface font-headline-lg">$2,450.00</span>
+</div>
+<button class="p-4 bg-tertiary rounded-full text-on-tertiary hover:scale-110 transition-transform active:scale-95 shadow-[0_0_15px_rgba(0,219,231,0.3)]" onclick="addToCart('Quantum View Z1', 2450.00)">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="tilt-card glass-panel rounded-xl overflow-hidden group reveal" style="transition-delay: 300ms;">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A high-end designer robotic vacuum cleaner with a glossy white and gold metallic finish, positioned on a dark polished hardwood floor. The robot has a visible LiDAR sensor on top that emits a subtle purple light. Its design is aerodynamic and minimalist, reflecting a luxurious modern interior. In the background, soft-focus designer furniture adds to the premium lifestyle ambiance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGsaz9mujHcH7mpOwFJ5Y6zjxmRwtMLsNlxauK1YMY8TZGD1io0CeWEVKtoHrtZml7cD1efadEfiOYtAPEOtRj_MUAEsyEzu8HYR4NOnX4uPTgGl3NGYJaCDtTmrl0mRX4JjKpW0kWIqtuznBXth08EhbotqDmSPh6FMEHlI1q3wXmNO7IWYq6M7LbQLRRA3a0rlWspSA-Raj-ikXgEXtDe51UK23EVHs-UP8-fsfZ1ousS0ffm7Z7RGB_2TT-hvx_sJQRWOk7nUCX"/>
+<div class="absolute top-4 right-4 bg-on-tertiary-fixed text-tertiary font-label-mono px-3 py-1 rounded-full border border-tertiary/30">TOP</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Clean-AI Ghost</h3>
+<span class="font-label-mono text-tertiary">LIMPIEZA</span>
+</div>
+<p class="text-on-surface-variant mb-6 font-body-md line-clamp-2">Navegación espacial 3.0. Silencio absoluto mientras redefine la limpieza.</p>
+<div class="flex items-center justify-between">
+<div>
+<span class="text-on-surface font-headline-lg">$549.00</span>
+</div>
+<button class="p-4 bg-tertiary rounded-full text-on-tertiary hover:scale-110 transition-transform active:scale-95 shadow-[0_0_15px_rgba(0,219,231,0.3)]" onclick="addToCart('Clean-AI Ghost', 549.00)">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Experience -->
+<section class="py-stack-xl bg-surface-container-lowest overflow-hidden" id="experience">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-stack-xl items-center">
+<div class="reveal">
+<span class="font-label-mono text-tertiary uppercase mb-4 block">Experiencia Interactiva</span>
+<h2 class="font-headline-xl text-on-surface mb-stack-md">Tu Hogar Inteligente</h2>
+<p class="text-on-surface-variant font-body-lg mb-stack-lg leading-relaxed">
+                    Visualiza un ecosistema donde cada dispositivo se anticipa a tus necesidades. Haz clic en los puntos interactivos para descubrir cómo la domótica de ElectroHub revoluciona tu rutina diaria.
+                </p>
+<ul class="space-y-4">
+<li><button class="feature-btn flex items-center gap-4 group" onclick="showIluminacion()">
+<div class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">light_mode</span>
+</div>
+<span class="font-headline-lg text-on-surface">Iluminación Adaptativa</span>
+</button></li>
+<li><button class="feature-btn flex items-center gap-4 group" onclick="showClima()">
+<div class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">thermostat</span>
+</div>
+<span class="font-headline-lg text-on-surface">Clima Predictivo</span>
+</button></li>
+<li><button class="feature-btn flex items-center gap-4 group" onclick="showSeguridad()">
+<div class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">security</span>
+</div>
+<span class="font-headline-lg text-on-surface">Seguridad Neural</span>
+</button></li>
+</ul>
+</div>
+<div class="relative reveal" style="transition-delay: 200ms;">
+<div class="aspect-square glass-panel rounded-[40px] overflow-hidden relative inner-glow">
+<img class="w-full h-full object-cover opacity-60" data-alt="A 3D architectural render of a futuristic glass house interior at night. The scene is lit with cool blue and warm amber ambient lighting. Floating glowing icons indicating 'smart nodes' appear over a designer living room with a white modular sofa, a minimalist kitchen island, and smart glass panels that are partially frosted. The overall aesthetic is ultra-modern, serene, and technologically sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDHF6hRo4xX9q5wX1nwEBL-fKbgnD0hw36JE5xdJHqtrSgVfnp4ZnBDJIZve4Ul2DiKGWAltisO7ju0ySCCXPqb64CpCVygBXUDNrzLw-LG-PqpLhN7rBOy4YAxuc_cBKVbXoV5Bzo4ZlawVq0azR1ZmieM9g8qeVlHWcaITbM34xpox37MbCMXDIZD68oikzl4Cogv2Q3ChRvJ4uocUyi4xrT7aPp_MyNskaa8Ow9Ph_1dx9gbxlCODmNUXYqKlldbao_rrHs0toE"/>
+<!-- Hotspots -->
+<button class="absolute top-1/4 left-1/3 w-8 h-8 group" onclick="toggleHotspot(1)">
+<div class="absolute inset-0 bg-tertiary rounded-full animate-ping opacity-50"></div>
+<div class="relative bg-tertiary w-8 h-8 rounded-full flex items-center justify-center shadow-[0_0_20px_#00dbe7]">
+<span class="material-symbols-outlined text-on-tertiary text-sm">add</span>
+</div>
+</button>
+<button class="absolute bottom-1/3 right-1/4 w-8 h-8 group" onclick="toggleHotspot(2)">
+<div class="absolute inset-0 bg-primary rounded-full animate-ping opacity-50"></div>
+<div class="relative bg-primary w-8 h-8 rounded-full flex items-center justify-center shadow-[0_0_20px_#adc6ff]">
+<span class="material-symbols-outlined text-on-primary text-sm">add</span>
+</div>
+</button>
+<div class="absolute bottom-10 left-10 right-10 glass-panel p-6 rounded-2xl translate-y-20 opacity-0 transition-all duration-500 pointer-events-none" id="hotspot-info">
+<h4 class="font-headline-lg text-on-surface mb-2" id="hotspot-title">Node Name</h4>
+<p class="text-on-surface-variant font-body-md" id="hotspot-desc">Description goes here.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Flash Offers -->
+<section class="py-stack-xl relative overflow-hidden" id="offers">
+<div class="absolute top-0 right-0 w-1/3 h-full bg-primary/5 blur-[120px] -z-10"></div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center mb-stack-lg reveal">
+<span class="font-label-mono text-error uppercase">Tiempo Limitado</span>
+<h2 class="font-display-lg-mobile md:font-headline-xl text-on-surface mt-4">Ofertas Relámpago</h2>
+<div class="flex justify-center gap-8 mt-stack-md">
+<div class="text-center">
+<div class="font-display-lg text-display-lg-mobile text-on-surface" id="timer-h">08</div>
+<div class="font-label-mono text-on-surface-variant uppercase">Horas</div>
+</div>
+<div class="text-center">
+<div class="font-display-lg text-display-lg-mobile text-on-surface" id="timer-m">42</div>
+<div class="font-label-mono text-on-surface-variant uppercase">Minutos</div>
+</div>
+<div class="text-center">
+<div class="font-display-lg text-display-lg-mobile text-on-surface" id="timer-s">15</div>
+<div class="font-label-mono text-on-surface-variant uppercase">Segundos</div>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile flex gap-6 overflow-x-auto pb-10 no-scrollbar snap-x reveal">
+<!-- Offer 1 -->
+<div class="min-w-[320px] md:min-w-[450px] glass-panel p-8 rounded-3xl snap-center flex flex-col md:flex-row gap-6 hover:border-primary/40 transition-colors">
+<div class="w-full md:w-1/2 aspect-square rounded-2xl overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A side profile shot of premium matte-finish wireless noise-cancelling headphones in 'obsidian' color. The earcups have a subtle metallic ring and the headband is lined with premium soft-touch leather. Tiny glowing white LED status indicators are visible on the side. The image is shot against a dark smoke-filled background with sharp directional light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzVw-HOsyWRYnJOTfUTxOVPHZ8MmiVyXVrTtmrXr6Iymz80eps5w9vwGEujkx0JEjpdTpTQAk5nPeJRe07stwtKsRYZaEHEq5DcKn1A7olQHaShbKntFkve6kmt3UcoJjSDbdQ-N0jae6IAeyH4l-I22mnA3Ee9mMwqm47ZMkxL9dU5l2i0feah1DwzkhGuWntLTzwkNHfSbdXYrYkdFXQQGEeH_pAPp3_LTwH5GL4ucJMpwIHecHGTmOirr4aJZSHHSa32M3abr08"/>
+</div>
+<div class="w-full md:w-1/2 flex flex-col justify-center">
+<h3 class="font-headline-lg text-on-surface mb-2">Sonic Edge X</h3>
+<div class="flex items-center gap-2 mb-4">
+<span class="text-primary font-headline-lg">$299</span>
+<span class="text-on-surface-variant/40 line-through">$450</span>
+</div>
+<p class="text-on-surface-variant mb-6 text-body-md">Cancelación activa de ruido neural. 60h de batería.</p>
+<button class="w-full bg-on-surface text-background font-button py-3 rounded-full hover:bg-primary transition-all" onclick="addToCart('Sonic Edge X', 299)">Comprar Ahora</button>
+</div>
+</div>
+<!-- Offer 2 -->
+<div class="min-w-[320px] md:min-w-[450px] glass-panel p-8 rounded-3xl snap-center flex flex-col md:flex-row gap-6 hover:border-primary/40 transition-colors">
+<div class="w-full md:w-1/2 aspect-square rounded-2xl overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A professional product shot of a high-tech smart air purifier with a sleek cylindrical mesh design in dark titanium grey. The top features a circular OLED display showing air quality levels in vibrant colors. A ring of soft blue light glows from the base, illuminating a dust-free minimalist modern apartment floor. High-key dramatic lighting highlights its premium textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAurodaLCgnXcKRYg5N7b7SVyXB_pWDt9W94JbBeEgBzuzg37flsb60HPC_w8yIdiMHu6CTqhEtJgmzHd6lwH6pz-faohyVz1qCsxMpxxpZ0Sr8OFxlcFKQi6stLVSjrknAwqVru1819PwVeQCzILg6TWGE0g1B38VVNY7lepmHNmfMn8THj1J7-zbsE2-OJ8G2hyebAwLLoZPaeCpmRTP5fsoTfgq332gX3d3JMPYtbVaqHy0EIFYjMW95YFjpGXwkcF7Y7_6VgQXi"/>
+</div>
+<div class="w-full md:w-1/2 flex flex-col justify-center">
+<h3 class="font-headline-lg text-on-surface mb-2">PureAir Flow</h3>
+<div class="flex items-center gap-2 mb-4">
+<span class="text-primary font-headline-lg">$199</span>
+<span class="text-on-surface-variant/40 line-through">$320</span>
+</div>
+<p class="text-on-surface-variant mb-6 text-body-md">Filtrado HEPA 13 con sensor de partículas láser.</p>
+<button class="w-full bg-on-surface text-background font-button py-3 rounded-full hover:bg-primary transition-all" onclick="addToCart('PureAir Flow', 199)">Comprar Ahora</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Related Offers -->
+<section class="py-stack-xl bg-surface-container-lowest overflow-hidden" id="related-offers">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-stack-lg reveal">
+      <span class="font-label-mono text-tertiary uppercase tracking-tighter">Recomendados</span>
+      <h2 class="font-headline-xl text-on-surface mt-2">Ofertas que te podrían interesar</h2>
+      <p class="text-on-surface-variant font-body-md mt-4 max-w-2xl mx-auto">Basado en las tendencias actuales, estos productos son los favoritos de nuestros clientes.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="tilt-card glass-panel rounded-xl overflow-hidden group reveal">
+        <div class="relative aspect-square overflow-hidden bg-surface-container-low">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop" alt="Smartwatch de última generación">
+          <div class="absolute top-4 left-4 bg-tertiary/20 backdrop-blur-md text-tertiary font-label-mono px-3 py-1 rounded-full border border-tertiary/30">-20%</div>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-headline-lg text-headline-lg text-on-surface">Chronos Watch Pro</h3>
+            <span class="font-label-mono text-tertiary">WEARABLE</span>
+          </div>
+          <p class="text-on-surface-variant mb-6 font-body-md line-clamp-2">Monitoreo de salud con IA. GPS, oxímetro y batería de 14 días.</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-on-surface font-headline-lg">$249.00</span>
+              <span class="text-on-surface-variant/50 line-through ml-2 font-label-mono">$310</span>
+            </div>
+            <button class="p-4 bg-tertiary rounded-full text-on-tertiary hover:scale-110 transition-transform active:scale-95 shadow-[0_0_15px_rgba(0,219,231,0.3)]" onclick="addToCart('Chronos Watch Pro', 249.00)">
+              <span class="material-symbols-outlined">shopping_bag</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="tilt-card glass-panel rounded-xl overflow-hidden group reveal" style="transition-delay: 150ms;">
+        <div class="relative aspect-square overflow-hidden bg-surface-container-low">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=400&h=400&fit=crop" alt="Laptop ultradelgada">
+          <div class="absolute top-4 left-4 bg-primary/20 backdrop-blur-md text-primary font-label-mono px-3 py-1 rounded-full border border-primary/30">NUEVO</div>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-headline-lg text-headline-lg text-on-surface">ZenBook Ultra S</h3>
+            <span class="font-label-mono text-tertiary">LAPTOP</span>
+          </div>
+          <p class="text-on-surface-variant mb-6 font-body-md line-clamp-2">Potencia extrema en perfil de 12mm. Intel Core Ultra 9.</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-on-surface font-headline-lg">$1,899.00</span>
+            </div>
+            <button class="p-4 bg-tertiary rounded-full text-on-tertiary hover:scale-110 transition-transform active:scale-95 shadow-[0_0_15px_rgba(0,219,231,0.3)]" onclick="addToCart('ZenBook Ultra S', 1899.00)">
+              <span class="material-symbols-outlined">shopping_bag</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="tilt-card glass-panel rounded-xl overflow-hidden group reveal" style="transition-delay: 300ms;">
+        <div class="relative aspect-square overflow-hidden bg-surface-container-low">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1546868871-af0de0ae72f1?w=400&h=400&fit=crop" alt="Audífonos premium">
+          <div class="absolute top-4 right-4 bg-on-tertiary-fixed text-tertiary font-label-mono px-3 py-1 rounded-full border border-tertiary/30">TOP</div>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-headline-lg text-headline-lg text-on-surface">AuraSound XT90</h3>
+            <span class="font-label-mono text-tertiary">AUDIO</span>
+          </div>
+          <p class="text-on-surface-variant mb-6 font-body-md line-clamp-2">Sonido envolvente 3D con cancelación de ruido adaptativa.</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-on-surface font-headline-lg">$349.00</span>
+              <span class="text-on-surface-variant/50 line-through ml-2 font-label-mono">$420</span>
+            </div>
+            <button class="p-4 bg-tertiary rounded-full text-on-tertiary hover:scale-110 transition-transform active:scale-95 shadow-[0_0_15px_rgba(0,219,231,0.3)]" onclick="addToCart('AuraSound XT90', 349.00)">
+              <span class="material-symbols-outlined">shopping_bag</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Comparator -->
+<section class="py-stack-xl bg-surface-container px-margin-mobile md:px-margin-desktop reveal">
+<div class="max-w-4xl mx-auto glass-panel p-stack-lg rounded-[40px] border-white/5 relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary-fixed font-label-mono px-6 py-2 rounded-full uppercase tracking-widest shadow-[0_0_20px_#00dbe7]">Comparador Élite</div>
+<div class="grid grid-cols-2 gap-stack-lg">
+<div class="text-center">
+<div class="aspect-square rounded-2xl overflow-hidden mb-6 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A frontal perspective shot of a 2024 model smart television with a 1mm bezel. The screen displays a high-contrast liquid art visual with intense blues and golds. The TV is mounted on a floating dark wall. The lighting is low-key, focusing on the screen's brightness and the slimness of the hardware." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaXLtVM9n5TfbCBMpLwRawJcx3I1SwPn2fTgh62HsKq2M24YEazNozjVTPm9c_I9gH8yQg8FJLQwuJT7nVEoxSRkqk_yAR2LLwoHaHJEnTQICcQG1KqRalhlaKUwZz424E_1MUkn6ZvtYjVYFS9OrJVRdGsqaq51TWk54T4Vs1XmPoeQqbmitE4FP82RQGfCozwemWagJW11kDMBzmKWLwnYhaEJ2ZFk85x_323LmBkR0vuOFWDBNQdxqVPRWlawPHIB_ytVjnqbdj"/>
+</div>
+<h3 class="font-headline-lg text-on-surface">Quantum Pro</h3>
+</div>
+<div class="text-center">
+<div class="aspect-square rounded-2xl overflow-hidden mb-6 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A frontal perspective shot of a flagship ultra-premium television with a carbon fiber frame. The display features deep blacks and rich vibrant reds in a high-speed car photography visual. The scene is illuminated by ambient studio lights reflecting softly on the screen surface. The overall look is powerful and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBFtcL6oZyfHQovjZG5ye8mJ50JPvYALdVEcoxvnnzs7HtpmaeRkeLtSFIyLNJkV4h7NePO_3OCvtkdLC7LygFdsctgmyncjMQkVA-HnL7uv6bhumieg5sNFZRrjUUHLbKqbjFDfE5Vl_VWXj7AM6h9ETyuLLhwdFFyl78-H1lxgGfCSveODU967_p-kj1GC1WjvgsjG51jld87vlWn9bv4c-q4B3lkem2fGX0N29kHkTAb8NWqP8h3MB9SzOTNLniH9oKxCIQTpb6"/>
+</div>
+<h3 class="font-headline-lg text-on-surface">Vision Ultra</h3>
+</div>
+</div>
+<div class="mt-stack-lg space-y-4">
+<div class="flex justify-between items-center py-4 border-b border-white/10">
+<span class="font-label-mono text-on-surface-variant">Resolución</span>
+<span class="text-on-surface">8K Neural</span>
+<span class="text-on-surface">8K Native</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-white/10">
+<span class="font-label-mono text-on-surface-variant">Panel</span>
+<span class="text-on-surface">Q-LED Gen 4</span>
+<span class="text-on-surface">OLED Black+</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-white/10">
+<span class="font-label-mono text-on-surface-variant">Refresco</span>
+<span class="text-on-surface">144 Hz</span>
+<span class="text-on-surface">120 Hz</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews -->
+<section class="py-stack-xl px-margin-mobile md:px-margin-desktop overflow-hidden">
+<h2 class="font-headline-xl text-center mb-stack-lg text-on-surface reveal">Experiencias Reales</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+<div class="glass-panel p-8 rounded-2xl inner-glow flex flex-col h-full">
+<div class="flex gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="text-on-surface-variant mb-8 italic">"La integración de todos los electrodomésticos en la app de ElectroHub es impecable. Mi cocina ahora parece de otra década."</p>
+<div class="mt-auto flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/20 overflow-hidden">
+<img alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ9w82AS3mok0hn8Of_wLpOdTsZyAT1t1Gq6MPeDWtObZfjL9MNp0DkyEoyK8-TI2kPEnfyLsd_P8qn1VjjaWlvcNM_TZY3zthHayUZO36aLFpnP1Ctv_6ZX4zJRNkXCxRzWC09BIQbgO9wJNW0JLslp0pC48OLSJTAZ0pNqHR8HGKaYucRzljdGbf5eqFn7rApEW7xJ4DbvEnaYjvu-_dochIV2ncDZOjrqP220DeOnvtja5lRWL381lXr3vW2aybHV7dYKYHZBXX"/>
+</div>
+<div>
+<div class="font-headline-lg text-body-lg text-on-surface">Marco V.</div>
+<div class="font-label-mono text-tertiary uppercase text-[10px]">Arquitecto</div>
+</div>
+</div>
+</div>
+<div class="glass-panel p-8 rounded-2xl inner-glow flex flex-col h-full mt-8 md:mt-0">
+<div class="flex gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="text-on-surface-variant mb-8 italic">"El purificador de aire no solo es funcional, es una pieza de diseño. La calidad del servicio técnico es de 10."</p>
+<div class="mt-auto flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/20 overflow-hidden">
+<img alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALLchyQKA7orn9OO0JHKsXW06q1F6_Mdo1HZSTz8aBC8zVelUtBvv7uGAGsUrgVHiDL29vJQbsfYhWDZrJgcf8RFjrIUngdb5bZrJr7bi3y8wmrfnAmbp57jP8BO3r4wtwSYBoYbuxpdahMg-YH2N5385EbHJuRGhUT5yhixKgFoTAadotR4kz5nhCRQ29Dp9vA93V2MPJuzip_oam0WAlsE3Fvrh7rNu9TsPCO7WDiksQuNSChY2b_1MthXKYEck6oyqhE1qWormZ"/>
+</div>
+<div>
+<div class="font-headline-lg text-body-lg text-on-surface">Elena S.</div>
+<div class="font-label-mono text-tertiary uppercase text-[10px]">Diseñadora</div>
+</div>
+</div>
+</div>
+<div class="glass-panel p-8 rounded-2xl inner-glow flex flex-col h-full">
+<div class="flex gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="text-on-surface-variant mb-8 italic">"Nunca pensé que una aspiradora robótica podría ser tan inteligente. Evita hasta los cables más finos sin problemas."</p>
+<div class="mt-auto flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/20 overflow-hidden">
+<img alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaQqR_CK_mYTsEKqXr7cGk58XrkZLTy82LBOaamGZ5PKjJomvTxDikcG4MwgyM3x0O1e-eOEeFuxbCIbUlKWBpX6ceDsakBtG5TRAVd8IFpWziFqeTYXIbibBiPX68cINBHYdSc2yATTnivknYqYRmtJ1dNeV1dOz1VvvT8upDDOzLDzbZrcafhlvkr1KtKIxFfezV0xax2UYk7owYIbcI8xcXma4Gr9XYXgIET_AhQOqU5_xpcixnONSIKPX-8zphsYCAfyWdiIgw"/>
+</div>
+<div>
+<div class="font-headline-lg text-body-lg text-on-surface">Javier G.</div>
+<div class="font-label-mono text-tertiary uppercase text-[10px]">Tech Analyst</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Premium Gallery -->
+<section class="py-stack-xl bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-12 gap-6 h-[800px]">
+<div class="col-span-12 md:col-span-8 rounded-[40px] overflow-hidden reveal relative group">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="A wide cinematic landscape shot of a luxury ultra-modern glass villa at dusk. The interior lights are warm, showing a perfect integration of technology and nature. Tall glass walls reflect the surrounding forest and the fading blue hour sky. The lighting is soft, emphasizing the clean architectural lines and futuristic aesthetic of a fully automated home." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbTKtlQO7PiVJCZtMyiIAnyxgbFmE95IrHAlbx2xUuv5usIfcqYmghLzEafCXUxdaT92rKr1SDB-TbhDgpxDH9Y3SvqVOsqHcHaTEGVCB6zKk2h_MmFvNJP3k_SCpsFMpvlsVWPNS836hImu2-gyG5L8FXywslX1sabLhu0PRRG7WmjbaKAERYDPd0Z7FZOVjUT-0GyG2vJ_L2NIrjjvYoaQEta6Vevr9k1wDpq0X5-Q6x5kJpLKwCQa-xxmSvHMdLznKQknZSn8oh"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+<div class="absolute bottom-10 left-10">
+<h3 class="font-display-lg text-display-lg-mobile text-on-surface">Vanguardia Estética</h3>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 grid grid-rows-2 gap-6">
+<div class="rounded-[30px] overflow-hidden reveal relative group" style="transition-delay: 150ms;">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="A close-up artistic shot of a set of high-end home theater speakers in a matte black finish with carbon fiber drivers. The surrounding environment is dark and moody, with a single beam of light catching the subtle texture of the speaker cones. The mood is powerful, masculine, and evocative of pure high-fidelity sound." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALy0JtRAscTeYm48ee55lyzXv_Ajyl-hfaTKm8wLtDhQZ5swmoEt413vKXQlVFOKW8QC5PMSqHHG4w_l2KoRorp8L6_DHu-mCcT2zJCWhIC9prjV8JmV9ZwCGYgxenHRdyUwp90X8G_4g1rcuYhT8nsrfrE0H-dgyxWaJOqHCTzRUV6GJlRSk70gu3LgrKbIRM7w2Xfo7jyh9On23ZsP0qGJzE-XSKS6K-sSZFmO0aL9Ou36kYqk0ubz4O_I55tJDpnGkoN33kOI_X"/>
+</div>
+<div class="rounded-[30px] overflow-hidden reveal relative group" style="transition-delay: 300ms;">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="A minimalist architectural detail of a smart glass staircase in a modern home. The steps glow with a soft internal white light that activates as someone approaches. The walls are smooth grey concrete and the lighting is pristine and clinical yet inviting. This image highlights the integration of technology into the fabric of the home's architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQVh4aP3E9U-5C75zbDXoGWAJ4uJrTaxY0kvLVPhWR2uMgvafCrRFYdj49OIZ8AqpoDiJ9gUoUw0OAhP9m8PUMlOHE_3EHBFzP61X_5ONhShylEve3wX-wiTLudqHQJnghzd4koSJVs2UqkyEC76lXJ25BJ764n2ElJtPX8smQP2-0jFkyohZdfdbMtFTqANWleh8dyGtIujmyt6eGJdL3kNMaB0FgrkovUSZDPvToWplL4mESg7Hv6l__BYNAf50KvbGxnfrZuFTH"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Sobre Nosotros -->
+<section class="py-stack-xl bg-surface-container-lowest scroll-target" id="sobre-nosotros">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-stack-lg reveal">
+      <span class="font-label-mono text-tertiary uppercase tracking-tighter">Conócenos</span>
+      <h2 class="font-headline-xl text-on-surface mt-2">Sobre ElectroHub</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p class="text-on-surface-variant font-body-lg leading-relaxed mb-6">
+          En <strong class="text-tertiary">ElectroHub</strong>, creemos que la tecnología debe anticiparse a tus necesidades, no complicarlas. Desde 2018, hemos trabajado incansablemente para traer lo último en innovación y diseño a los hogares de toda Latinoamérica.
+        </p>
+        <p class="text-on-surface-variant font-body-md leading-relaxed">
+          Nuestra misión es democratizar el acceso a la domótica inteligente, combinando ingeniería de precisión con un servicio al cliente excepcional. Cada producto en nuestro catálogo es seleccionado minuciosamente para garantizar calidad, durabilidad y un rendimiento que supere las expectativas.
+        </p>
+      </div>
+      <div class="glass-panel rounded-[32px] p-8 inner-glow">
+        <h3 class="font-headline-lg text-on-surface mb-4">Nuestros Valores</h3>
+        <div class="about-values">
+          <div class="about-value-card">
+            <span class="material-symbols-outlined">psychology</span>
+            <h4>Innovación</h4>
+            <p>Tecnología de punta en cada producto</p>
+          </div>
+          <div class="about-value-card">
+            <span class="material-symbols-outlined">verified</span>
+            <h4>Calidad</h4>
+            <p>Estándares rigurosos de fabricación</p>
+          </div>
+          <div class="about-value-card">
+            <span class="material-symbols-outlined">handshake</span>
+            <h4>Confianza</h4>
+            <p>Soporte y garantía en cada compra</p>
+          </div>
+          <div class="about-value-card">
+            <span class="material-symbols-outlined">public</span>
+            <h4>Sostenibilidad</h4>
+            <p>Compromiso con el medio ambiente</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Garantía -->
+<section class="py-stack-xl bg-background scroll-target" id="garantia">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-stack-lg reveal">
+      <span class="font-label-mono text-tertiary uppercase tracking-tighter">Cobertura</span>
+      <h2 class="font-headline-xl text-on-surface mt-2">Garantía ElectroHub</h2>
+    </div>
+    <div class="garantia-card glass-panel reveal">
+      <div class="main-text">
+        La garantía va dependiendo de cada producto que compres y el costo de tu compra. Cada categoría tiene una cobertura específica diseñada para brindarte la mejor protección según la inversión realizada.
+      </div>
+      <h4 class="font-label-mono text-tertiary uppercase mb-4">Ejemplos por categoría:</h4>
+      <div class="garantia-ejemplos">
+        <div class="garantia-ejemplo">
+          <div class="producto">🖥️ Computadores</div>
+          <div class="plazo">1 año de garantía</div>
+          <div class="detalle">Cubre fallos de hardware, pantalla y batería</div>
+        </div>
+        <div class="garantia-ejemplo">
+          <div class="producto">📱 Smartphones & Tablets</div>
+          <div class="plazo">1 año de garantía</div>
+          <div class="detalle">Cubre defectos de fábrica y rendimiento</div>
+        </div>
+        <div class="garantia-ejemplo">
+          <div class="producto">🧊 Electrodomésticos</div>
+          <div class="plazo">2 años de garantía</div>
+          <div class="detalle">Cubre motor, compresor y componentes eléctricos</div>
+        </div>
+        <div class="garantia-ejemplo">
+          <div class="producto">🎧 Accesorios</div>
+          <div class="plazo">6 meses de garantía</div>
+          <div class="detalle">Cubre defectos de fabricación y materiales</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Footer -->
+<footer class="bg-background border-t border-white/10 py-stack-xl">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between gap-stack-lg">
+<div class="max-w-md">
+<div class="flex items-center gap-2 mb-stack-md">
+<span class="material-symbols-outlined text-primary text-headline-xl">bolt</span>
+<span class="font-headline-xl text-on-surface">ELECTROHUB</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-stack-md">Líderes en ingeniería de precisión y domótica de lujo. Redefiniendo los límites de lo posible en el hogar moderno.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-primary transition-all" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-primary transition-all" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-stack-lg">
+<div>
+<h4 class="font-label-mono text-on-surface uppercase mb-stack-sm">Explorar</h4>
+            <ul class="space-y-2">
+<li><button class="footer-btn" onclick="goToCatalog()">Productos</button></li>
+<li><button class="footer-btn" onclick="showTechnology()">Tecnología</button></li>
+<li><button class="footer-btn" onclick="showNovedades()">Novedades</button></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-mono text-on-surface uppercase mb-stack-sm">Compañía</h4>
+            <ul class="space-y-2">
+<li><button class="footer-btn" onclick="showSobreNosotros()">Sobre Nosotros</button></li>
+<li><button class="footer-btn" onclick="showSostenibilidad()">Sostenibilidad</button></li>
+<li><button class="footer-btn" onclick="showCarreras()">Carreras</button></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-mono text-on-surface uppercase mb-stack-sm">Soporte</h4>
+            <ul class="space-y-2">
+<li><button class="footer-btn" onclick="showAyuda()">Ayuda</button></li>
+<li><button class="footer-btn" onclick="showGarantia()">Garantía</button></li>
+<li><button class="footer-btn" onclick="showContacto()">Contacto</button></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop mt-stack-xl pt-stack-md border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="font-label-mono text-[10px] text-on-surface-variant/50">© 2024 ELECTROHUB. PRECISION ENGINEERING. TODOS LOS DERECHOS RESERVADOS.</span>
+<div class="flex gap-6 text-[10px] font-label-mono text-on-surface-variant/50">
+<a class="hover:text-primary uppercase" href="#">Privacidad</a>
+<a class="hover:text-primary uppercase" href="#">Términos</a>
+<a class="hover:text-primary uppercase" href="#">Cookies</a>
+</div>
+</div>
+</footer>
+<script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+            cursorDot.style.left = e.clientX - 2 + 'px';
+            cursorDot.style.top = e.clientY - 2 + 'px';
+        });
+
+        document.querySelectorAll('button, a').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                cursor.style.borderColor = 'rgba(0, 219, 231, 0.4)';
+                cursor.style.backgroundColor = 'rgba(0, 219, 231, 0.1)';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.borderColor = '#00dbe7';
+                cursor.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // Scroll Reveal Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Tilt Card Logic
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+            });
+        });
+
+        // Interactive Hotspots
+        function toggleHotspot(id) {
+            const info = document.getElementById('hotspot-info');
+            const title = document.getElementById('hotspot-title');
+            const desc = document.getElementById('hotspot-desc');
+            
+            const data = {
+                1: {
+                    title: "Centro de Iluminación Neural",
+                    desc: "Sensores bio-rítmicos que ajustan la temperatura de color basándose en tu ciclo circadiano para maximizar el descanso y la productividad."
+                },
+                2: {
+                    title: "Gestor de Energía Eco-Flow",
+                    desc: "IA integrada que optimiza el consumo de cada electrodoméstico, reduciendo la huella de carbono en un 40% automáticamente."
+                }
+            };
+
+            title.innerText = data[id].title;
+            desc.innerText = data[id].desc;
+            info.style.opacity = '1';
+            info.style.transform = 'translateY(0)';
+            
+            setTimeout(() => {
+                info.style.opacity = '0';
+                info.style.transform = 'translateY(20px)';
+            }, 5000);
+        }
+
+        // Countdown Timer
+        function updateTimer() {
+            const h = document.getElementById('timer-h');
+            const m = document.getElementById('timer-m');
+            const s = document.getElementById('timer-s');
+            
+            let hours = parseInt(h.innerText);
+            let minutes = parseInt(m.innerText);
+            let seconds = parseInt(s.innerText);
+
+            setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                    if (minutes < 0) {
+                        minutes = 59;
+                        hours--;
+                        if (hours < 0) hours = 23;
+                    }
+                }
+                h.innerText = hours.toString().padStart(2, '0');
+                m.innerText = minutes.toString().padStart(2, '0');
+                s.innerText = seconds.toString().padStart(2, '0');
+            }, 1000);
+        }
+        updateTimer();
+    </script>
+<!-- Modal: Novedades -->
+<div class="modal-overlay" id="modal-novedades">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal-novedades')">&times;</button>
+    <h2>🚀 Novedades</h2>
+    <div class="novedades-box">
+      <span class="icon material-symbols-outlined">construction</span>
+      <p>Trabajaremos en más actualizaciones que sirvan para satisfacer al cliente.</p>
+    </div>
+  </div>
+</div>
+<!-- Modal: Tecnología -->
+<div class="modal-overlay" id="modal-tecnologia">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal-tecnologia')">&times;</button>
+    <h2>🔬 Últimas Tecnologías</h2>
+    <p class="mb-6">Estas son algunas de las tecnologías de vanguardia que tenemos en desarrollo:</p>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">auto_awesome</span>
+      <div class="tf-text">
+        <h4>Asistente Predictivo IA</h4>
+        <p>Aprendizaje profundo que anticipa tus rutinas y optimiza cada dispositivo del hogar.</p>
+      </div>
+    </div>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">view_in_ar</span>
+      <div class="tf-text">
+        <h4>Interfaz Holográfica</h4>
+        <p>Pantallas volumétricas sin necesidad de gafas para controlar tu ecosistema domótico.</p>
+      </div>
+    </div>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">energy_savings_leaf</span>
+      <div class="tf-text">
+        <h4>Gestión Energética Cuántica</h4>
+        <p>Sistema de optimización energética que reduce el consumo hasta un 60%.</p>
+      </div>
+    </div>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">record_voice_over</span>
+      <div class="tf-text">
+        <h4>Control Neural por Voz 3.0</h4>
+        <p>Reconocimiento contextual que entiende emociones y responde con empatía artificial.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal: Sostenibilidad -->
+<div class="modal-overlay" id="modal-sostenibilidad">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal-sostenibilidad')">&times;</button>
+    <h2>🌱 Sostenibilidad</h2>
+    <p class="mb-4">En ElectroHub estamos comprometidos con un futuro más verde. Nuestras iniciativas incluyen:</p>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">recycling</span>
+      <div class="tf-text">
+        <h4>Reciclaje Electrónico</h4>
+        <p>Programa de reciclaje gratuito para todos tus dispositivos viejos al comprar uno nuevo.</p>
+      </div>
+    </div>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">solar_power</span>
+      <div class="tf-text">
+        <h4>Energía Renovable</h4>
+        <p>Nuestros centros logísticos operan con 100% de energía solar y eólica.</p>
+      </div>
+    </div>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">package_2</span>
+      <div class="tf-text">
+        <h4>Empaques Biodegradables</h4>
+        <p>Desde 2024, todos nuestros envíos utilizan materiales 100% compostables.</p>
+      </div>
+    </div>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">co2</span>
+      <div class="tf-text">
+        <h4>Carbono Neutral</h4>
+        <p>Compensamos el 100% de nuestras emisiones de carbono mediante reforestación.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal: Carreras -->
+<div class="modal-overlay" id="modal-carreras">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal-carreras')">&times;</button>
+    <h2>💼 Carreras</h2>
+    <p class="mb-4">Únete al equipo que está revolucionando la tecnología del hogar. Buscamos talento en:</p>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">code</span>
+      <div class="tf-text">
+        <h4>Ingeniería de Software</h4>
+        <p>Desarrolla la plataforma IoT que conecta millones de dispositivos.</p>
+      </div>
+    </div>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">precision_manufacturing</span>
+      <div class="tf-text">
+        <h4>Diseño de Producto</h4>
+        <p>Crea la próxima generación de electrodomésticos inteligentes.</p>
+      </div>
+    </div>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">support_agent</span>
+      <div class="tf-text">
+        <h4>Atención al Cliente</h4>
+        <p>Brinda soporte de clase mundial a nuestros clientes en toda Latinoamérica.</p>
+      </div>
+    </div>
+    <div class="tech-feature">
+      <span class="tf-icon material-symbols-outlined">business_center</span>
+      <div class="tf-text">
+        <h4>Logística & Operaciones</h4>
+        <p>Gestiona la cadena de suministro más innovadora del sector.</p>
+      </div>
+    </div>
+    <div class="mt-6">
+      <button class="btn-modal" onclick="alert('Envíanos tu CV a: careers@electrohub.com')">Enviar mi CV</button>
+    </div>
+  </div>
+</div>
+<!-- Modal: Ayuda -->
+<div class="modal-overlay" id="modal-ayuda">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal-ayuda')">&times;</button>
+    <h2>🛠️ Centro de Ayuda</h2>
+    <p class="mb-6">Selecciona tu problema y completa tus datos para que podamos ayudarte.</p>
+    <form class="help-form" id="ayuda-form">
+      <div class="form-group">
+        <label for="problema-select">Tipo de problema</label>
+        <select id="problema-select">
+          <option value="">Selecciona una opción...</option>
+          <option value="producto">Problema con el producto (defectuoso, no funciona)</option>
+          <option value="envio">Problema con el envío</option>
+          <option value="facturacion">Problema con facturación / pago</option>
+          <option value="garantia">Problema con garantía</option>
+          <option value="app">Problema con la app / web</option>
+          <option value="devolucion">Devolución / reembolso</option>
+          <option value="otro">Otro (especificar)</option>
+        </select>
+      </div>
+      <div class="form-group" id="descripcion-group" style="display:none;">
+        <label for="descripcion">Describe tu problema</label>
+        <textarea id="descripcion" placeholder="Cuéntanos con detalle lo que necesitas..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ayuda-nombre">Nombre completo</label>
+          <input type="text" id="ayuda-nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="ayuda-email">Correo electrónico</label>
+          <input type="email" id="ayuda-email" placeholder="correo@ejemplo.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="ayuda-telefono">Teléfono de contacto</label>
+        <input type="tel" id="ayuda-telefono" placeholder="+52 55 1234 5678" required>
+      </div>
+      <div class="form-group" style="margin-top:20px;">
+        <button type="submit" class="btn-modal">Enviar solicitud</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- Modal: Contacto -->
+<div class="modal-overlay" id="modal-contacto">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal-contacto')">&times;</button>
+    <h2>📞 Contacto Experto</h2>
+    <p class="mb-4">Nuestros expertos están listos para ayudarte con cualquier consulta:</p>
+    <div class="contact-card">
+      <div class="contact-name">Carlos Mendoza</div>
+      <div class="contact-role">Experto en Ventas</div>
+      <div class="contact-info">
+        📧 carlos.ventas@electrohub.com<br>
+        📱 +52 55 8901 2345
+      </div>
+      <div class="contact-tag">Asesoría de compra</div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-name">Ana Lucía Ramírez</div>
+      <div class="contact-role">Soporte Técnico</div>
+      <div class="contact-info">
+        📧 ana.soporte@electrohub.com<br>
+        📱 +52 55 6789 0123
+      </div>
+      <div class="contact-tag">Problemas técnicos</div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-name">Roberto Jiménez</div>
+      <div class="contact-role">Servicio Postventa</div>
+      <div class="contact-info">
+        📧 roberto.postventa@electrohub.com<br>
+        📱 +52 55 3456 7890
+      </div>
+      <div class="contact-tag">Garantía y devoluciones</div>
+    </div>
+  </div>
+</div>
+<!-- Modal: Cart -->
+<div class="modal-overlay" id="modal-cart">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal-cart')">&times;</button>
+    <h2>🛒 Tu Carrito</h2>
+    <div id="cart-list">
+      <div class="cart-empty"><div class="icon material-symbols-outlined">shopping_cart</div><p>Tu carrito está vacío</p></div>
+    </div>
+    <div class="cart-total" id="cart-total"></div>
+    <div style="margin-top:16px;display:flex;gap:12px">
+      <button class="btn-modal btn-modal-secondary" onclick="closeModal('modal-cart')">Seguir comprando</button>
+      <button class="btn-modal" onclick="checkout()">Confirmar Pedido</button>
+    </div>
+  </div>
+</div>
+<!-- Modal: Login / Register -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal-login')">&times;</button>
+    <div class="auth-message">
+      <span class="icon material-symbols-outlined">login</span>
+      Crea una cuenta o inicia sesión para continuar con tu pedido
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="auth-tab-login" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+      <button class="auth-tab" id="auth-tab-register" onclick="switchAuthTab('register')">Crear Cuenta</button>
+    </div>
+    <!-- Login Form -->
+    <form class="auth-form active" id="auth-form-login">
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="login-email" placeholder="correo@ejemplo.com" required>
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="login-password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-modal" style="margin-top:8px">Iniciar Sesión</button>
+    </form>
+    <!-- Register Form -->
+    <form class="auth-form" id="auth-form-register">
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" id="reg-name" placeholder="Tu nombre" required>
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="reg-email" placeholder="correo@ejemplo.com" required>
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="reg-password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-modal" style="margin-top:8px">Crear Cuenta</button>
+    </form>
+  </div>
+</div>
+<!-- Modal: Order Success -->
+<div class="modal-overlay" id="modal-pedido-exitoso">
+  <div class="modal-content" style="text-align:center">
+    <button class="modal-close" onclick="closeModal('modal-pedido-exitoso')">&times;</button>
+    <span class="success-icon material-symbols-outlined">check_circle</span>
+    <div class="success-text">✅ ¡Pedido exitoso!</div>
+    <div class="success-sub">Podrás revisar cómo va tu pedido aquí en tu perfil.</div>
+    <button class="btn-modal" style="margin-top:24px;max-width:200px;margin-left:auto;margin-right:auto" onclick="closeModal('modal-pedido-exitoso')">Entendido</button>
+  </div>
+</div>
+<!-- Modal: Search -->
+<div class="modal-overlay" id="modal-search">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal-search')">&times;</button>
+    <h2>🔍 Buscar Productos</h2>
+    <div class="search-input-wrap">
+      <input type="text" id="search-input" placeholder="¿Qué estás buscando?" autocomplete="off">
+    </div>
+    <div class="search-hints">
+      <div class="search-hint" onclick="searchHintClick('Neo-Brew Pro 8')">
+        <span class="material-symbols-outlined">search</span> Neo-Brew Pro 8
+      </div>
+      <div class="search-hint" onclick="searchHintClick('Quantum View Z1')">
+        <span class="material-symbols-outlined">search</span> Quantum View Z1
+      </div>
+      <div class="search-hint" onclick="searchHintClick('Clean-AI Ghost')">
+        <span class="material-symbols-outlined">search</span> Clean-AI Ghost
+      </div>
+      <div class="search-hint" onclick="searchHintClick('Sonic Edge X')">
+        <span class="material-symbols-outlined">search</span> Sonic Edge X
+      </div>
+      <div class="search-hint" onclick="searchHintClick('PureAir Flow')">
+        <span class="material-symbols-outlined">search</span> PureAir Flow
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal: Feature Info (Interactive Experience) -->
+<div class="modal-overlay" id="modal-feature">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modal-feature')">&times;</button>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <span class="material-symbols-outlined" id="feature-icon" style="font-size:36px;color:#00dbe7"></span>
+      <h2 style="margin-bottom:0" id="feature-title"></h2>
+    </div>
+    <p id="feature-desc" style="color:#c1c6d7;font-size:16px;line-height:1.7"></p>
+  </div>
+</div>
+</body></html>
